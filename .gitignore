@@ -1,0 +1,24 @@
+# Local state and private material
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+*.key
+*.pem
+*.p12
+*.jks
+*.zip
+*.tar.gz
+*.local
+*.local.*
+/.harness/
+/.opencode/
+/private/
+/local/
+/order-practice/
+/扩展/私有/
+node_modules/
+target/
+.idea/
+.vscode/

@@ -1,0 +1,32 @@
+{
+  "格式": 1,
+  "仓库": "channels",
+  "子系统": "channel",
+  "资产映射": [
+    {
+      "资产": "WEB:K-CONSOLE",
+      "目录": "web/console",
+      "状态": "已核实",
+      "依据": "示例项目负责人复核"
+    },
+    {
+      "资产": "WEB:K-OPS",
+      "目录": "web/ops",
+      "状态": "候选",
+      "依据": "仅有编译目录线索"
+    },
+    {
+      "资产": "SDK_ID:S-ORDER",
+      "目录": "sdk/order-client",
+      "状态": "候选",
+      "依据": "仅有编译模块与产物线索"
+    }
+  ],
+  "共享目录": [],
+  "验证档": {
+    "notify": "java17",
+    "web/console": "ui",
+    "web/ops": "ui",
+    "sdk/order-client": "java8"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "说明": "本文件为离线演示，编号和链接均虚构，同一份任务可通过 4 种输入找到。",
+  "任务": [
+    {
+      "引用": [
+        "SAT-DEMO-001",
+        "REQ-DEMO-001",
+        "https://starlink.example.invalid/sat/SAT-DEMO-001",
+        "https://starlink.example.invalid/req/REQ-DEMO-001"
+      ],
+      "正文": "任务.md"
+    }
+  ]
+}

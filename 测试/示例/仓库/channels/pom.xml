@@ -1,0 +1,7 @@
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId><artifactId>channels</artifactId><version>2.1</version>
+  <packaging>pom</packaging>
+  <properties><maven.compiler.target>1.8</maven.compiler.target></properties>
+  <modules><module>notify</module><module>sdk/order-client</module></modules>
+</project>

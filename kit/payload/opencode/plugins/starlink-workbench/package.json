@@ -1,0 +1,7 @@
+{
+  "name": "opencode-starlink-workbench",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.ts", "./tui": "./tui.tsx" }
+}

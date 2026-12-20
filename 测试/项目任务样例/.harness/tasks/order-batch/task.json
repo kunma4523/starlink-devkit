@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "order-batch",
+  "kind": "complex",
+  "title": "【模拟】支持分页批量查询",
+  "status": "ready",
+  "updated_at": "2026-12-20T12:27:05.093385+00:00",
+  "workflow": {
+    "id": "complex",
+    "version": 1
+  },
+  "acceptance": [
+    "旧调用方不传新增字段时行为保持不变"
+  ],
+  "depends_on": [],
+  "subtasks": {},
+  "evidence": {},
+  "last_check": null
+}

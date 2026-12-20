@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "order-fix",
+  "kind": "bugfix",
+  "title": "【模拟】非法状态意外返回全量数据",
+  "status": "ready",
+  "updated_at": "2026-12-20T12:27:05.098876+00:00",
+  "workflow": {
+    "id": "bugfix",
+    "version": 1
+  },
+  "acceptance": [
+    "非法状态返回参数错误，不泄露任何订单"
+  ],
+  "depends_on": [],
+  "subtasks": {},
+  "evidence": {
+    "reproduction": {
+      "summary": "已检查非法入参",
+      "source": "demo:failure",
+      "at": "2026-12-20T12:27:05.098869+00:00"
+    }
+  },
+  "last_check": null
+}

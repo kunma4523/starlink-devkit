@@ -1,0 +1,31 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "demo_build_info",
+        "description": "虚构的构建查询。此字段不输出。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "repo": {
+              "type": "string",
+              "default": "DO-NOT-SHOW"
+            },
+            "ref": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "repo",
+            "ref"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/HAOFUYANG/ai-harness-kit",
+  "commit": "a0a8bd8265532d577fc531384c64108f7a22b22a",
+  "version": "1.0.1",
+  "sha256": {
+    "LICENSE": "cf3b913df56bbeeb4ec70c13c82c2d342ac96a89acc527ffdb1f83c03c8da918",
+    ".harness/manifest.json": "3dc526113a050aead4cdbfe7e57559b12e797a7063b04d05767e27976c3bc792",
+    ".harness/workflows/index.json": "ea0477624d1ceff5ce01b1c031895ccae4d70c5a87bbe184b45dc9a9e5923f71",
+    ".harness/roles/index.json": "2c1321c8ec18070eeb793f4cd765b94edec1d24fb8402af7906a7ca344775011"
+  }
+}

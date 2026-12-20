@@ -1,0 +1,4 @@
+# Keep released bytes identical across platforms. The installer verifies SHA-256.
+* -text
+kit/payload/aih/starlink/native/* binary
+*.exe binary

@@ -1,0 +1,20 @@
+{
+  "格式": 1,
+  "仓库": "orders",
+  "子系统": "trade",
+  "资产映射": [],
+  "共享目录": [
+    {
+      "目录": "common",
+      "回归": [
+        "AppID:A-ORDER",
+        "AppID:A-JOB"
+      ]
+    }
+  ],
+  "验证档": {
+    "order-api": "java8",
+    "order-job": "java17",
+    "common": "java8"
+  }
+}

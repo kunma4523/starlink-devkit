@@ -1,0 +1,7 @@
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId><artifactId>order-job</artifactId><version>2.1</version>
+  <packaging>jar</packaging>
+  <properties><maven.compiler.target>17</maven.compiler.target></properties>
+  <dependencies><dependency><groupId>demo</groupId><artifactId>common</artifactId><version>2.1</version></dependency></dependencies>
+</project>

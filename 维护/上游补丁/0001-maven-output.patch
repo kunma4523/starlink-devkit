@@ -1,0 +1,66 @@
+--- a/harnesskit/tasks.py
++++ b/harnesskit/tasks.py
+@@ -611,6 +611,12 @@
+               ".mypy_cache", ".ruff_cache", "dist", "build", ".next", "coverage", ".tox"}
+     hashed = hashlib.sha256()
+     for parent, dirs, files in os.walk(root, followlinks=False):
++        # Maven writes classes, generated sources and test reports while checks run.
++        # Only skip a real target directory immediately under a Maven module.
++        pom = Path(parent) / "pom.xml"
++        if ("target" in dirs and not pom.is_symlink() and pom.is_file()
++                and not (Path(parent) / "target").is_symlink()):
++            dirs.remove("target")
+         for name in sorted(d for d in dirs if d not in ignore and (Path(parent) / d).is_symlink()):
+             path = Path(parent) / name
+             hashed.update(str(path.relative_to(root)).encode() + b"\0" + os.readlink(path).encode() + b"\0")
+--- /dev/null
++++ b/tests/test_maven_outputs.py
+@@ -0,0 +1,48 @@
++"""Maven output should not invalidate a successful quality gate."""
++import sys
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++
++from harnesskit.install import install
++from harnesskit.storage import atomic, encoded, read_json
++from harnesskit.tasks import check, new_task, source_fingerprint
++
++
++class MavenOutputsTest(unittest.TestCase):
++    def setUp(self):
++        temp = TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name)
++        self.module = self.root / "orders"
++        self.module.mkdir()
++        (self.module / "pom.xml").write_text("<project/>", encoding="utf-8")
++
++    def test_real_gate_and_submodule_reports(self):
++        install(self.root, ["opencode"])
++        config = read_json(self.root, ".harness/config.json")
++        job = ("from pathlib import Path; "
++               "p=Path('orders/target/surefire-reports/TEST-Demo.xml'); "
++               "p.parent.mkdir(parents=True); p.write_text('<testsuite/>')")
++        config["gates"] = [{"name": "generate", "argv": [sys.executable, "-c", job],
++                            "timeout_seconds": 20}]
++        atomic(self.root, ".harness/config.json", encoded(config))
++        new_task(self.root, "quick", "demo", task_id="demo", acceptance=["generate"])
++        self.assertTrue(check(self.root, "demo")["passed"])
++
++    def test_still_detects_source_and_non_maven_target(self):
++        for name in ("orders/src/main/java/Example.java", "src/target/domain.go", "orders/pom.xml"):
++            with self.subTest(name=name):
++                old = source_fingerprint(self.root)
++                path = self.root / name
++                path.parent.mkdir(parents=True, exist_ok=True)
++                path.write_text("real change", encoding="utf-8")
++                self.assertNotEqual(old, source_fingerprint(self.root))
++
++    def test_only_build_directory_is_ignored(self):
++        before = source_fingerprint(self.root)
++        for rel in ("target/classes/Example.class", "target/failsafe-reports/TEST-Example.xml"):
++            path = self.module / rel
++            path.parent.mkdir(parents=True, exist_ok=True)
++            path.write_bytes(b"result")
++        self.assertEqual(before, source_fingerprint(self.root))

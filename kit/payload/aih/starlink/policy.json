@@ -1,0 +1,206 @@
+{
+  "version": "1.0.1",
+  "commit": "a0a8bd8265532d577fc531384c64108f7a22b22a",
+  "flows": {
+    "quick": {
+      "title": "快速研发",
+      "strategy": "minimal-just-in-time",
+      "reads": [
+        "验收标准原文",
+        "目标文件与直接调用方",
+        "最近的相关测试",
+        "目标文件附近的局部约定"
+      ],
+      "defer": [
+        "全量项目分析",
+        "全量 memory",
+        "历史 run 日志"
+      ],
+      "topics": [
+        "overview"
+      ],
+      "evidence": [],
+      "escalate": [
+        "跨模块改动",
+        "公共接口变更",
+        "数据库 schema / 数据迁移",
+        "安全或权限敏感",
+        "不可逆操作"
+      ],
+      "review": false
+    },
+    "bugfix": {
+      "title": "Bug 修复",
+      "strategy": "evidence-first",
+      "reads": [
+        "环境、输入、预期与实际结果",
+        "最小复现步骤",
+        "失败日志的关键错误",
+        "相关调用链与最近改动",
+        "根因及验证证据",
+        "回归测试与相邻路径"
+      ],
+      "defer": [
+        "全仓架构调查",
+        "无关模块",
+        "全部历史日志"
+      ],
+      "topics": [
+        "overview",
+        "quality",
+        "risks"
+      ],
+      "evidence": [
+        "reproduction",
+        "root_cause",
+        "regression"
+      ],
+      "escalate": [
+        "影响多个模块",
+        "数据一致性或安全敏感",
+        "不可逆操作"
+      ],
+      "review": false
+    },
+    "complex": {
+      "title": "复杂场景",
+      "strategy": "survey-then-decide",
+      "reads": [
+        "需求边界与验收原文",
+        "架构与接口/数据契约",
+        "依赖与文件所有权",
+        "风险、迁移与回滚",
+        "历史决策与相关 memory"
+      ],
+      "defer": [
+        "原始任务日志（按需定位）"
+      ],
+      "topics": [
+        "overview",
+        "architecture",
+        "conventions",
+        "ownership",
+        "risks",
+        "quality",
+        "glossary"
+      ],
+      "evidence": [
+        "requirements",
+        "architecture",
+        "risks"
+      ],
+      "escalate": [],
+      "review": true
+    },
+    "research": {
+      "title": "产品调研",
+      "strategy": "sources-first",
+      "reads": [
+        "决策问题与比较维度",
+        "一手来源与日期",
+        "事实、推断与未知"
+      ],
+      "defer": [
+        "无关资料全文"
+      ],
+      "topics": [
+        "overview",
+        "glossary"
+      ],
+      "evidence": [
+        "sources",
+        "comparison"
+      ],
+      "escalate": [],
+      "review": false
+    }
+  },
+  "roles": {
+    "lead": {
+      "title": "研发负责人",
+      "description": "拆解目标、依赖和验收；分配文件所有权；整合结果并交付。",
+      "topics": [
+        "overview",
+        "ownership",
+        "quality"
+      ]
+    },
+    "product": {
+      "title": "产品经理",
+      "description": "明确用户、场景、范围、非目标和可观察的验收标准；消除需求歧义。",
+      "topics": [
+        "overview",
+        "glossary"
+      ]
+    },
+    "researcher": {
+      "title": "产品与技术调研",
+      "description": "优先一手来源，记录链接、日期、证据、推断和未知；产出比较与建议。",
+      "topics": [
+        "overview",
+        "glossary"
+      ]
+    },
+    "architect": {
+      "title": "架构师",
+      "description": "阅读现状，比较方案；记录接口、数据迁移、兼容性、风险和回滚决策。",
+      "topics": [
+        "overview",
+        "architecture",
+        "ownership",
+        "risks"
+      ]
+    },
+    "frontend": {
+      "title": "前端工程师",
+      "description": "按既有组件和交互实现；检查空态、错误态、可访问性和响应式布局。",
+      "topics": [
+        "overview",
+        "architecture",
+        "conventions",
+        "ownership",
+        "quality"
+      ]
+    },
+    "backend": {
+      "title": "后端工程师",
+      "description": "维护接口和数据契约；考虑幂等、鉴权、并发、可观测性和兼容。",
+      "topics": [
+        "overview",
+        "architecture",
+        "conventions",
+        "ownership",
+        "quality"
+      ]
+    },
+    "qa": {
+      "title": "测试工程师",
+      "description": "围绕验收和风险验证；记录命令、退出码、证据与未覆盖场景。",
+      "topics": [
+        "overview",
+        "quality",
+        "risks"
+      ]
+    },
+    "reviewer": {
+      "title": "代码审查",
+      "description": "独立检查正确性、回归和安全；每条发现包含位置、触发条件、影响和建议。",
+      "topics": [
+        "overview",
+        "conventions",
+        "quality",
+        "risks"
+      ]
+    },
+    "devops": {
+      "title": "交付与运维",
+      "description": "核对构建、配置、迁移和部署步骤；交付可观测性、回滚与运行手册。",
+      "topics": [
+        "overview",
+        "architecture",
+        "quality",
+        "risks"
+      ]
+    }
+  }
+}

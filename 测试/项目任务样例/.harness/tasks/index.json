@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "order-fix",
+      "kind": "bugfix",
+      "title": "【模拟】非法状态意外返回全量数据",
+      "status": "ready",
+      "updated_at": "2026-12-20T12:27:05.098876+00:00"
+    },
+    {
+      "id": "order-batch",
+      "kind": "complex",
+      "title": "【模拟】支持分页批量查询",
+      "status": "ready",
+      "updated_at": "2026-12-20T12:27:05.093385+00:00"
+    }
+  ]
+}
